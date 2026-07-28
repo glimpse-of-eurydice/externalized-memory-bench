@@ -1,0 +1,24 @@
+study_id: c3_locomo_pilot_v1
+dataset:
+  name: locomo
+  version: null
+  manifest: data/manifests/locomo_pilot.jsonl
+sample:
+  cases: 20
+conditions:
+  - M0
+  - M1
+  - M2
+  - M3
+representation:
+  token_min: null
+  token_max: null
+  evidence_links_required: true
+response:
+  model: null
+  temperature: 0
+judge:
+  model: null
+audit:
+  fraction: 1.0
+status: draft
