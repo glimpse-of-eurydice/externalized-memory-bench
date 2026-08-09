@@ -28,10 +28,12 @@ overconfident personalization.
 
 ## Current Status
 
-The repository is in the method-and-data-lock stage. It contains the research
-plan, privacy boundary, provenance record, configuration scaffold, and
-deterministic JSONL/hash utilities. It does not yet contain downloaded datasets,
-private conversation histories, extraction outputs, or empirical C3 results.
+The repository is in the method-and-data-lock stage. The LoCoMo source has been
+downloaded locally, its repository commit and SHA-256 are recorded, and the
+20-case ID-only pilot manifest is locked at
+`data/manifests/locomo_pilot.jsonl`. The raw source remains gitignored. The
+repository does not yet contain private conversation histories, extracted
+representations, model responses, or empirical C3 results.
 
 ## Planned Public Study
 
@@ -66,6 +68,7 @@ See:
 - `docs/research_plan.md`
 - `docs/data_ethics.md`
 - `docs/provenance.md`
+- `data/manifests/locomo_pilot.jsonl`
 
 ## Claims Boundary
 
