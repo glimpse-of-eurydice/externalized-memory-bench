@@ -8,7 +8,7 @@ from externalized_memory_bench.cutoff import (
     payload_json,
     validate_history_payload,
 )
-from externalized_memory_bench.prompting import render_extraction_prompt
+from externalized_memory_bench.prompting import EXPECTED_PLACEHOLDERS, render_extraction_prompt
 
 
 @pytest.fixture
@@ -75,6 +75,22 @@ def test_present_turn_cannot_be_in_history(sample):
 
 def test_payload_is_valid_json(sample):
     assert json.loads(payload_json(sample, cutoff_session=1))["history_cutoff_session"] == 1
+
+
+def test_extraction_prompt_declares_all_required_placeholders():
+    assert set(EXPECTED_PLACEHOLDERS) == {
+        "{SOURCE_CASE_ID}",
+        "{HISTORY_CUTOFF_SESSION}",
+        "{HISTORY_JSON}",
+    }
+
+
+def test_extraction_prompt_rejects_missing_required_placeholder(sample, tmp_path):
+    template_path = tmp_path / "incomplete.txt"
+    template_path.write_text("{SOURCE_CASE_ID}\n{HISTORY_JSON}", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="missing required placeholders"):
+        render_extraction_prompt(template_path, sample, "fixture-1", cutoff_session=1)
 
 
 @pytest.mark.parametrize("template_name", [

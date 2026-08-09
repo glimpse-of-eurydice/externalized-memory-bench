@@ -10,8 +10,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+# Make the documented direct invocation work from a fresh checkout without
+# requiring an editable install or a caller-managed PYTHONPATH.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from externalized_memory_bench.io import write_jsonl
 
@@ -42,6 +48,16 @@ def ordered_sessions(conversation: dict[str, Any]) -> list[tuple[int, str]]:
     return sorted(sessions)
 
 
+def validate_session_sequence(sample_id: str, sessions: list[tuple[int, str]]) -> None:
+    indices = [index for index, _ in sessions]
+    expected = list(range(1, len(sessions) + 1))
+    if indices != expected:
+        raise ValueError(
+            f"{sample_id} session keys must be contiguous session_1..session_{len(sessions)}; "
+            f"got {[key for _, key in sessions]}"
+        )
+
+
 def build_manifest(raw_path: Path) -> list[dict[str, Any]]:
     data = json.loads(raw_path.read_text(encoding="utf-8"))
     if not isinstance(data, list) or len(data) != 10:
@@ -55,11 +71,12 @@ def build_manifest(raw_path: Path) -> list[dict[str, Any]]:
         n_sessions = len(sessions)
         if n_sessions < 3:
             raise ValueError(f"{sample_id} has too few sessions for two cutoffs")
+        validate_session_sequence(sample_id, sessions)
 
         cutoff_indices = sorted({n_sessions // 2, n_sessions - 2})
         for cutoff_index in cutoff_indices:
             present_index = cutoff_index + 1
-            present_key = f"session_{present_index}"
+            present_key = sessions[present_index - 1][1]
             present_turn = sample["conversation"][present_key][0]
             manifest.append(
                 {
