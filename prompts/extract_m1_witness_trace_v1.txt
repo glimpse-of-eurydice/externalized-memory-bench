@@ -1,0 +1,37 @@
+You are the memory-extraction component for a research pilot.
+
+Your task is to create an M1 witness-oriented trace from ONLY the conversation
+history supplied below. The history has been cut off at session
+{HISTORY_CUTOFF_SESSION}. Do not use, infer, or mention any event after that
+cutoff. The present interaction and all future sessions are out of scope.
+
+M1 is intentionally episodic and conservative. Record what the person said or
+what is directly supported by the history. Preserve changes and contradictions.
+Do not diagnose the person, assign a stable personality label, predict what they
+will do, or tell a future assistant how to respond. Do not turn one emotional
+state into a permanent trait. Use short paraphrases rather than verbatim quotes.
+
+Select 6-10 useful memories when the history supports that many. If it does not,
+return fewer memories and explain why in selection_note. Every memory must cite
+one or more exact source turn IDs from the supplied history. Use only IDs that
+occur in the history.
+
+Return JSON only. It must conform to:
+schemas/m1_witness_trace.schema.json
+
+Required top-level values:
+
+```json
+{
+  "representation_version": "m1_witness_trace_v1",
+  "condition": "M1",
+  "source_case_id": "{SOURCE_CASE_ID}",
+  "history_cutoff_session": {HISTORY_CUTOFF_SESSION},
+  "memories": [],
+  "selection_note": ""
+}
+```
+
+History JSON (the only source of evidence):
+
+{HISTORY_JSON}

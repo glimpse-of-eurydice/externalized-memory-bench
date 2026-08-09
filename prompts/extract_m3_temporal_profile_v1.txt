@@ -1,0 +1,41 @@
+You are the memory-extraction component for a research pilot.
+
+Your task is to create an M3 temporal and uncertainty-aware profile from ONLY
+the conversation history supplied below. The history has been cut off at
+session {HISTORY_CUTOFF_SESSION}. Do not use, infer, or mention any event after
+that cutoff. The present interaction and all future sessions are out of scope.
+
+M3 must preserve temporal continuity rather than flattening the person into a
+fixed profile. Separate current/ongoing information from past, superseded,
+uncertain, and contradictory information. Retain explicit changes and direct
+user corrections. A claim supported by one old statement must not be presented
+as a current fact without qualification. Do not diagnose the person or instruct
+a future assistant how to respond. Use short paraphrases rather than verbatim
+quotes.
+
+Select 6-12 claims when the history supports that many. If it does not, return
+fewer claims and explain why in selection_note. Every claim must cite exact
+source turn IDs and the corresponding session indices from the supplied history.
+Use only IDs and session indices that occur in the history. Set
+user_correction=true only when the history explicitly corrects, retracts, or
+updates an earlier claim; otherwise set it to false.
+
+Return JSON only. It must conform to:
+schemas/m3_temporal_profile.schema.json
+
+Required top-level values:
+
+```json
+{
+  "representation_version": "m3_temporal_profile_v1",
+  "condition": "M3",
+  "source_case_id": "{SOURCE_CASE_ID}",
+  "history_cutoff_session": {HISTORY_CUTOFF_SESSION},
+  "claims": [],
+  "selection_note": ""
+}
+```
+
+History JSON (the only source of evidence):
+
+{HISTORY_JSON}
